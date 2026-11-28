@@ -1021,12 +1021,15 @@ document.getElementById("ordersTable").innerHTML =
         <td>${escapeHTML(o.status || "")}</td>
 
         <td>
-          <select onchange="updateOrderStatus('${o.id}', this.value)">
+          <select
+  ${o.status === "Cancelada" ? "disabled" : ""}
+  onchange="updateOrderStatus('${o.id}', this.value)">
             <option value="Pendente" ${o.status === "Pendente" ? "selected" : ""}>Pendente</option>
             <option value="Confirmada" ${o.status === "Confirmada" ? "selected" : ""}>Confirmada</option>
             <option value="Em preparação" ${o.status === "Em preparação" ? "selected" : ""}>Em preparação</option>
             <option value="Enviada" ${o.status === "Enviada" ? "selected" : ""}>Enviada</option>
             <option value="Entregue" ${o.status === "Entregue" ? "selected" : ""}>Entregue</option>
+            <option value="Cancelada" ${o.status === "Cancelada" ? "selected" : ""}>Cancelada</option>
           </select>
         </td>
                         <td>
