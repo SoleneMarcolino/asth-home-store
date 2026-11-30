@@ -1921,19 +1921,19 @@ function showPaymentInstructions() {
     message.innerHTML = `
       <strong>Banco:</strong> BFA<br>
       <strong>Beneficiário:</strong> ASTH Home Store<br>
-      <strong>IBAN:</strong> [PREENCHER NO TEU DISPOSITIVO]<br>
+      <strong>IBAN:</strong> [0040 0000 74690377101 41]<br>
       <p>O beneficiário da conta é o titular responsável pela loja.</p>
     `;
   } else if (method === "Express") {
     message.innerHTML = `
       <strong>Pagamento:</strong> Express<br>
-      <strong>Número:</strong> [PREENCHER NO TEU DISPOSITIVO]<br>
-      <strong>Titular:</strong> [PREENCHER NO TEU DISPOSITIVO]
+      <strong>Número:</strong> [948346712]<br>
+      <strong>Titular:</strong> [Solene Tchiweyengue]
     `;
   } else if (method === "PayPay") {
     message.innerHTML = `
       <strong>Pagamento:</strong> PayPay<br>
-      <strong>Dados de pagamento:</strong> [PREENCHER NO TEU DISPOSITIVO]
+      <strong>Dados de pagamento:</strong> [Entidade:10116 Referência:948346712]
     `;
   } else {
     instructions.style.display = "none";
@@ -1970,43 +1970,27 @@ async function sendOrder(event) {
   status: "Pendente"
 };
 
-  const { data: savedOrder, error: orderError } =
-    await supabaseClient
-      .from("orders")
-      .insert([order])
-      .select("id, customer_reference")
-      .single();
+  
+const { data: savedOrder, error: orderError } =
+  await supabaseClient.rpc("create_public_order", {
+    p_order: order,
+    p_items: cart.map(p => ({
+      product_id: Number(p.id),
+      quantity: Number(p.quantity)
+    }))
+  });
 
-  if (orderError) {
-    alert("Erro ao registar encomenda: " + orderError.message);
-    return;
-  }
-  checkoutOrderReference = savedOrder.customer_reference;
+if (orderError) {
+  alert("Erro ao registar encomenda: " + orderError.message);
+  return;
+}
+
+checkoutOrderReference = savedOrder.customer_reference;
 checkoutOrderPhone = order.phone;
 
-  const orderItems = cart.map(p => ({
-  order_id: savedOrder.id,
-  product_id: p.id,
-  product_name: p.name,
-  quantity: p.quantity,
-  unit_price: p.price
-}));
-
-  const { error: itemsError } = await supabaseClient
-    .from("order_items")
-    .insert(orderItems);
-
-  if (itemsError) {
-    alert("A encomenda foi registada, mas houve um erro nos produtos: " + itemsError.message);
-    return;
-  }
-
-  
-document.getElementById("checkout-reference").textContent =
-  savedOrder.customer_reference;
 
 document.getElementById("checkout-total").textContent =
-  Number(order.total).toLocaleString("pt-AO") + " Kz";
+  Number(savedOrder.total).toLocaleString("pt-AO") + " Kz";
 
 document.getElementById("checkout-method").textContent =
   order.payment_method;
