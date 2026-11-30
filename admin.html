@@ -199,6 +199,12 @@ th,td { padding:10px; border-bottom:1px solid #eee; text-align:left; }
     <option value="promocao">Em promoção</option>
     <option value="normal">Sem promoção</option>
   </select>
+
+  <select id="productNewFilter" onchange="filterProducts()">
+    <option value="todos">Novidades: todos</option>
+    <option value="novidade">Só novidades</option>
+    <option value="normal">Não são novidades</option>
+  </select>
       </div>
       <div class="table-wrap">
         <h2>Adicionar novo produto</h2>
@@ -226,6 +232,11 @@ th,td { padding:10px; border-bottom:1px solid #eee; text-align:left; }
   </label>
 
   <label>
+    <input type="checkbox" id="productNewArrival">
+    Mostrar na secção Novidades
+  </label>
+
+  <label>
     <input type="checkbox" id="productAvailable" checked>
     Produto disponível
   </label>
@@ -241,6 +252,7 @@ th,td { padding:10px; border-bottom:1px solid #eee; text-align:left; }
     <th>Preço</th>
     <th>Disponível</th>
     <th>Stock</th>
+    <th>Novidade</th>
     <th>Ações</th>
   </tr>
           </thead>
@@ -393,6 +405,356 @@ th,td { padding:10px; border-bottom:1px solid #eee; text-align:left; }
 
     <button type="button" onclick="saveExpense()">
       Guardar despesa
+    </button>
+
+    <button type="button" class="secondary"
+      onclick="hideExpenseForm()">
+      Cancelar
+    </button>
+
+    <p id="expenseMessage"></p>
+  </div>
+      </div>
+  <div class="card">
+    <h2>Investimento em mercadoria</h2>
+    <p id="financeStockInvestment">A calcular...</p>
+  </div>
+
+  <div class="card">
+  <h2>Histórico financeiro</h2>
+  <p>Consulta os movimentos financeiros da ASTH.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Movimento</th>
+          <th>Descrição</th>
+          <th>Valor</th>
+        </tr>
+      </thead>
+      <tbody id="financeHistoryTable">
+        <tr>
+          <td colspan="4">A carregar movimentos...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  </div>
+    </div>
+    <div id="screen-categories" class="admin-screen">
+      <div class="card">
+        <h2>Categorias</h2>
+        <p>Área de organização das categorias dos produtos.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome da categoria</th>
+              </tr>
+            </thead>
+            <tbody id="categoriesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+      <div id="screen-settings" class="admin-screen">
+      <div class="card">
+        <h2>Definições</h2>
+        <p>ASTH Home Store</p>
+        <p>Sua casa, nossa paixão.</p>
+        <p>Área de informações e configurações da administração.</p>
+        <button class="secondary" onclick="logout()">
+          Terminar sessão
+        </button>
+      </div>
+      </div>
+  </section>
+</main>
+
+<script>
+const SUPABASE_URL = "https://yipivcjqphceqtsfxpsl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_uztaOk3Mq4h6p46O_grDUg_ymdVKu30";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  console.log("ASTH: JavaScript carregado");
+async function verifyAdminSession() {
+  const { data: { session }, error } =
+    await supabaseClient.auth.getSession();
+
+  if (error || !session) {
+    return;
+  }
+
+  const { data: admin, error: adminError } = await supabaseClient
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", session.user.id)
+    .maybeSingle();
+
+  if (adminError || !admin) {
+    await supabaseClient.auth.signOut();
+    return;
+  }
+
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  await loadAdminData();
+}
+
+verifyAdminSession();
+  function showAdminScreen(screen) {
+  document.querySelectorAll(".admin-screen").forEach(element => {
+    element.classList.remove("active");
+  });
+
+  const selectedScreen = document.getElementById("screen-" + screen);
+
+  if (selectedScreen) {
+    selectedScreen.classList.add("active");
+  }
+  }
+  function showPurchaseForm() {
+  document.getElementById("purchaseFormContainer").style.display = "block";
+  document.getElementById("purchaseDate").value =
+    new Date().toISOString().split("T")[0];
+
+  if (document.getElementById("purchaseItemsContainer").children.length === 0) {
+    addPurchaseItem();
+  }
+}
+  function showExpenseForm() {
+  document.getElementById("expenseFormContainer").style.display = "block";
+
+  document.getElementById("expenseDate").value =
+    new Date().toISOString().split("T")[0];
+}
+
+function hideExpenseForm() {
+  document.getElementById("expenseFormContainer").style.display = "none";
+}
+  
+async function saveExpense() {
+  const description = document.getElementById("expenseDescription").value.trim();
+  const category = document.getElementById("expenseCategory").value;
+  const amount = Number(document.getElementById("expenseAmount").value);
+  const date = document.getElementById("expenseDate").value;
+  const notes = document.getElementById("expenseNotes").value.trim();
+  const message = document.getElementById("expenseMessage");
+
+  if (!description || !category || !Number.isFinite(amount) || amount <= 0 || !date) {
+    alert("Preenche a descrição, categoria, valor e data correctamente.");
+    return;
+  }
+
+  const button = document.querySelector(
+    '#expenseFormContainer button[onclick="saveExpense()"]'
+  );
+
+  button.disabled = true;
+button.textContent = "A guardar...";
+
+let error;
+
+try {
+  const result = await supabaseClient
+    .from("expenses")
+    .insert([{
+      description,
+      category,
+      amount,
+      expense_date: date,
+      notes: notes || null
+    }]);
+
+  error = result.error;
+
+} catch (err) {
+  error = err;
+
+} finally {
+  button.disabled = false;
+  button.textContent = "Guardar despesa";
+}
+  if (error) {
+    message.textContent = "Erro ao guardar: " + error.message;
+    alert("Não foi possível guardar a despesa: " + error.message);
+    return;
+  }
+
+  alert("Despesa registada com sucesso!");
+
+  document.getElementById("expenseDescription").value = "";
+  document.getElementById("expenseCategory").value = "";
+  document.getElementById("expenseAmount").value = "";
+  document.getElementById("expenseNotes").value = "";
+
+  hideExpenseForm();
+
+  await loadAdminData();
+}
+function hidePurchaseForm() {
+  document.getElementById("purchaseFormContainer").style.display = "none";
+}
+
+function addPurchaseItem() {
+  const container = document.getElementById("purchaseItemsContainer");
+
+  if (!allAdminProducts || allAdminProducts.length === 0) {
+    alert("Não existem produtos disponíveis para seleccionar.");
+    return;
+  }
+
+  const row = document.createElement("div");
+  row.className = "purchase-item";
+  row.style.marginBottom = "15px";
+  row.style.padding = "12px";
+  row.style.border = "1px solid #ddd";
+  row.style.borderRadius = "8px";
+
+  row.innerHTML = `
+    <label>Produto</label>
+    <select class="purchase-product" onchange="fillPurchaseCost(this); updatePurchaseTotal()">
+      <option value="">Seleccionar produto</option>
+      ${allAdminProducts.map(p => `
+        <option value="${p.id}">${escapeHTML(p.name)}</option>
+      `).join("")}
+    </select>
+
+    <label>Quantidade</label>
+    <input type="number" class="purchase-quantity"
+      min="1" step="1" value="1"
+      oninput="updatePurchaseTotal()">
+
+    <label>Custo unitário (Kz)</label>
+    <input type="number" class="purchase-cost"
+      min="0" step="0.01" value="0"
+      oninput="updatePurchaseTotal()">
+
+    <button type="button" class="secondary"
+      onclick="this.parentElement.remove(); updatePurchaseTotal();">
+      Remover produto
+    </button>
+  `;
+
+  container.appendChild(row);
+  updatePurchaseTotal();
+}
+function fillPurchaseCost(select) {
+  const row = select.closest(".purchase-item");
+  const productId = Number(select.value);
+
+  const product = allAdminProducts.find(
+    p => Number(p.id) === productId
+  );
+
+  if (product) {
+    row.querySelector(".purchase-cost").value =
+      Number(product.cost_price || 0);
+  } else {
+    row.querySelector(".purchase-cost").value = "0";
+  }
+}
+function updatePurchaseTotal() {
+  let total = 0;
+
+  document.querySelectorAll(".purchase-item").forEach(row => {
+    const quantity = Number(row.querySelector(".purchase-quantity").value) || 0;
+    const cost = Number(row.querySelector(".purchase-cost").value) || 0;
+
+    total += quantity * cost;
+  });
+
+  document.getElementById("purchaseTotal").textContent =
+    "Total da compra: " + total.toLocaleString("pt-PT") + " Kz";
+}
+  async function savePurchase() {
+  const supplier = document.getElementById("purchaseSupplier").value.trim();
+  const date = document.getElementById("purchaseDate").value;
+  const notes = document.getElementById("purchaseNotes").value.trim();
+  const message = document.getElementById("purchaseMessage");
+  const button = document.querySelector(
+    '#purchaseFormContainer button[onclick="savePurchase()"]'
+  );
+
+  const rows = document.querySelectorAll(".purchase-item");
+
+  if (rows.length === 0) {
+    alert("Adiciona pelo menos um produto.");
+    return;
+  }
+
+  const items = [];
+
+  for (const row of rows) {
+    const productId = row.querySelector(".purchase-product").value;
+    const quantity = Number(row.querySelector(".purchase-quantity").value);
+    const unitCost = Number(row.querySelector(".purchase-cost").value);
+
+    if (!productId || !Number.isInteger(quantity) || quantity <= 0 ||
+        !Number.isFinite(unitCost) || unitCost < 0) {
+      alert("Verifica o produto, a quantidade e o custo de cada artigo.");
+      return;
+    }
+
+    items.push({
+      product_id: Number(productId),
+      quantity: quantity,
+      unit_cost: unitCost
+    });
+  }
+
+  button.disabled = true;
+button.textContent = "A guardar...";
+
+let data, error;
+
+try {
+  const result = await supabaseClient.rpc(
+    "register_asth_purchase",
+    {
+      p_supplier_name: supplier || null,
+      p_purchase_date: date || null,
+      p_notes: notes || null,
+      p_items: items
+    }
+  );
+
+  data = result.data;
+  error = result.error;
+
+} catch (err) {
+  error = err;
+
+} finally {
+  button.disabled = false;
+  button.textContent = "Guardar compra";
+}
+
+  if (error) {
+    message.textContent = "Erro ao guardar: " + error.message;
+    alert("Não foi possível guardar a compra: " + error.message);
+    return;
+  }
+
+  alert("Compra registada com sucesso!");
+
+  document.getElementById("purchaseSupplier").value = "";
+  document.getElementById("purchaseNotes").value = "";
+  document.getElementById("purchaseItemsContainer").innerHTML = "";
+
+  hidePurchaseForm();
+
+  await loadAdminData();
+      }
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+  message.tex    Guardar despesa
     </button>
 
     <button type="button" class="secondary"
