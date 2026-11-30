@@ -1216,6 +1216,630 @@ footer {
     font-weight: 600;
     flex: 1;
     padding: 7px 2px;
+    border-ight: bold;
+}
+
+#consulta-form input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d9edff;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+#consulta-form button {
+  width: 100%;
+  margin-top: 10px;
+  background: var(--azul);
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#consulta-form button:hover {
+  background: #244b7c;
+}
+
+#consulta-resultado {
+  margin-top: 20px;
+  text-align: left;
+}
+#consulta-resultado > div {
+  background: #ffffff;
+  border: 1px solid #dce6f1;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 10px rgba(16, 43, 85, 0.06);
+}
+
+#consulta-resultado h3 {
+  color: #102b55;
+  margin-bottom: 12px;
+}
+
+#consulta-resultado p {
+  color: #52657d;
+  line-height: 1.6;
+  margin: 7px 0;
+}
+.consulta-result-card {
+  background: #f5f8fc;
+  border: 1px solid #d9edff;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 15px;
+  color: var(--azul);
+}
+
+.consulta-result-card h3 {
+  margin: 0 0 15px;
+  color: var(--azul);
+  font-size: 18px;
+}
+
+.consulta-result-card .info {
+  padding: 10px 0;
+  border-bottom: 1px solid #d9edff;
+  font-size: 14px;
+}
+
+.consulta-result-card .status {
+  display: inline-block;
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.consulta-result-card .status-pendente {
+  background: #fff0cc;
+  color: #8a5a00;
+}
+
+.consulta-result-card .status-confirmada {
+  background: #d9edff;
+  color: #174a7e;
+}
+
+.consulta-result-card .status-concluida {
+  background: #d9f5e5;
+  color: #176b3a;
+}
+
+
+.consulta-result-card .status-cancelada {
+  background: #ffe0e0;
+  color: #a32222;
+}
+
+.consulta-result-card .pagamento-pendente {
+  background: #fff0cc;
+  color: #8a5a00;
+}
+
+.consulta-result-card .pagamento-pago {
+  background: #d9f5e5;
+  color: #176b3a;
+}
+  
+  
+
+.consulta-result-card .total {
+  margin-top: 15px;
+  padding: 14px;
+  background: var(--azul);
+  color: white;
+  border-radius: 9px;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.consulta-result-card .produto {
+  padding: 10px 0;
+  border-bottom: 1px solid #d9edff;
+  font-size: 13px;
+}
+
+.consulta-result-card .comprovativo {
+  margin-top: 15px;
+  padding: 12px;
+  background: #eaf5ff;
+  border-radius: 8px;
+  font-size: 13px;
+}
+  
+
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 767px) {
+
+  body {
+    padding-bottom: 110px;
+  }
+
+  #novidades .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #novidades .product {
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  #novidades .product img {
+    height: 110px;
+    object-fit: contain;
+  }
+
+  #mais-vendidos .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #mais-vendidos .product {
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  #mais-vendidos .product img {
+    height: 110px;
+    object-fit: contain;
+  }
+
+  #sexta-especial {
+    padding: 12px 10px;
+  }
+
+  .sexta-banner {
+    padding: 28px 15px;
+    border-radius: 17px;
+  }
+
+  .sexta-banner h2 {
+    font-size: 21px;
+    line-height: 1.3;
+  }
+
+  .sexta-banner p {
+    font-size: 13px;
+  }
+
+  .sexta-banner button {
+    padding: 11px 22px;
+    font-size: 13px;
+  }
+
+  #promocoes .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #promocoes .product {
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+
+@media (max-width: 767px) {
+
+  body {
+    padding-bottom: 110px;
+  }
+
+  #novidades .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #novidades .product {
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  #novidades .product img {
+    height: 110px;
+    object-fit: contain;
+  }
+
+  #mais-vendidos .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #mais-vendidos .product {
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  #mais-vendidos .product img {
+    height: 110px;
+    object-fit: contain;
+  }
+
+  #sexta-especial {
+    padding: 12px 10px;
+  }
+
+  .sexta-banner {
+    padding: 28px 15px;
+    border-radius: 17px;
+  }
+
+  .sexta-banner h2 {
+    font-size: 21px;
+    line-height: 1.3;
+  }
+
+  .sexta-banner p {
+    font-size: 13px;
+  }
+
+  .sexta-banner button {
+    padding: 11px 22px;
+    font-size: 13px;
+  }
+
+  #promocoes .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #promocoes .product {
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  #promocoes .product img {
+    height: 110px;
+    object-fit: contain;
+  }
+
+  /* CARRINHO NO TELEMÓVEL */
+  #carrinho {
+    padding: 20px 12px;
+  }
+
+  #carrinho > h2 {
+    color: #102b55;
+    font-size: 23px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .cart {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    border-radius: 14px;
+  }
+
+  .cart h3 {
+    font-size: 17px;
+  }
+
+  .cart > button {
+    padding: 14px 10px;
+    font-size: 14px;
+  }
+
+  .cart-item {
+    gap: 8px;
+    padding: 12px 0;
+  }
+  /* FORMULÁRIO DE ENCOMENDA NO TELEMÓVEL */
+  #encomenda {
+    padding: 20px 12px;
+  }
+
+  #encomenda > h2 {
+    color: #102b55;
+    font-size: 23px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  #order-form {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    gap: 12px;
+    border-radius: 14px;
+  }
+
+  #order-form input,
+  #order-form select,
+  #order-form textarea {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  #order-form textarea {
+    min-height: 90px;
+  }
+
+  #order-form label {
+    font-size: 14px;
+  }
+
+  #order-form button {
+    width: 100%;
+    padding: 13px;
+    font-size: 14px;
+  }
+
+  #payment-instructions {
+    padding: 12px;
+    border-radius: 10px;
+    background: #f4f9fd;
+  }
+    /* ECRÃ CONTA — CONSULTAR ENCOMENDA */
+  .consulta-section {
+    padding: 25px 12px;
+  }
+
+  .consulta-container {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 22px 15px;
+    border-radius: 14px;
+  }
+
+  .consulta-icon {
+    font-size: 34px;
+  }
+
+  .consulta-container h2 {
+    font-size: 22px;
+  }
+
+  .consulta-container p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  #consulta-form,
+  #comprovativo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+  }
+
+  #consulta-form label,
+  #comprovativo-form label {
+    color: #102b55;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  #consulta-form input,
+  #comprovativo-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+
+  #consulta-form button,
+  #comprovativo-form button {
+    width: 100%;
+    padding: 13px;
+    font-size: 14px;
+  }
+
+  #comprovativo-area {
+    padding: 15px;
+    margin-top: 18px;
+  }
+
+  #comprovativo-area h3 {
+    font-size: 17px;
+  }
+    /* CONTACTOS NO TELEMÓVEL */
+  #contactos {
+    padding: 25px 15px;
+  }
+
+  #contactos h2 {
+    font-size: 22px;
+  }
+
+  #contactos p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  #contactos a {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    font-size: 14px;
+    border-radius: 11px;
+  }
+}
+
+  
+#novidades {
+  padding: 30px 15px;
+  margin: 20px auto;
+  max-width: 1100px;
+  background: #ffffff;
+  border-radius: 20px;
+}
+
+#novidades h2 {
+  color: #102b55;
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+
+#novidades .empty {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+  text-align: left;
+}
+
+    #novidades h2::after {
+  content: "";
+  display: block;
+  width: 45px;
+  height: 3px;
+  background: #83b9df;
+  border-radius: 5px;
+  margin-top: 9px;
+    }
+    
+#mais-vendidos {
+  padding: 30px 15px;
+  margin: 20px auto;
+  max-width: 1100px;
+  background: #f4f9fd;
+  border-radius: 20px;
+}
+
+#mais-vendidos h2 {
+  color: #102b55;
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+#mais-vendidos .empty {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+#mais-vendidos h2::after {
+  content: "";
+  display: block;
+  width: 45px;
+  height: 3px;
+  background: #83b9df;
+  border-radius: 5px;
+  margin-top: 9px;
+}
+  /* SECÇÃO DE OFERTAS ESPECIAIS */
+#promocoes {
+  padding: 30px 15px;
+  margin: 20px auto;
+  max-width: 1100px;
+  background: #ffffff;
+  border-radius: 20px;
+}
+
+#promocoes h2 {
+  color: #102b55;
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+#promocoes .empty {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+#promocoes h2::after {
+  content: "";
+  display: block;
+  width: 45px;
+  height: 3px;
+  background: #83b9df;
+  border-radius: 5px;
+  margin-top: 9px;
+}
+  
+#sexta-especial {
+  padding: 20px 15px;
+  margin: 20px auto;
+  max-width: 1100px;
+}
+
+.sexta-banner {
+  background: linear-gradient(135deg, #102b55, #244d7d);
+  color: #ffffff;
+  text-align: center;
+  padding: 35px 20px;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(16, 43, 85, 0.15);
+}
+
+.sexta-banner h2 {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.sexta-banner p {
+  color: #e5f2fc;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.sexta-banner button {
+  background: #83b9df;
+  color: #102b55;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 25px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+  
+    
+  }
+
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-top: 1px solid #e6edf5;
+    box-shadow: 0 -4px 18px rgba(16, 43, 85, 0.09);
+    justify-content: space-around;
+    align-items: center;
+    padding: 9px 5px calc(9px + env(safe-area-inset-bottom));
+    z-index: 999;
+  }
+
+  .bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #718096;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 600;
+    flex: 1;
+    padding: 7px 2px;
     border-radius: 12px;
     transition: 0.2s ease;
   }
